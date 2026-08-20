@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Career | การประยุกต์ใช้เทคโนโลยีดิจิทัลในอาชีพ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Noto+Sans+Thai:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue-900:#0b1e3d;
+  --blue-700:#12326b;
+  --blue-600:#155eef;
+  --blue-500:#2f7bff;
+  --sky:#0ea5e9;
+  --ink:#0f172a;
+  --muted:#5b6b85;
+  --line:#e2e8f5;
+  --bg:#f5f8fd;
+  --card:#ffffff;
+  --u1:#2563eb; /* digital */
+  --u2:#0ea5e9; /* cloud */
+  --u3:#7c3aed; /* collab */
+  --u4:#16a34a; /* data */
+  --u5:#f97316; /* media */
+  --u6:#dc2626; /* security */
+  --u7:#334155; /* law */
+  --radius:18px;
+  --shadow:0 10px 30px -14px rgba(11,30,61,.18);
+  --font-display:'Prompt',sans-serif;
+  --font-body:'Noto Sans Thai','Prompt',sans-serif;
+  --font-mono:'JetBrains Mono',monospace;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--font-body);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4,.display{font-family:var(--font-display);}
+a{color:inherit;text-decoration:none;}
+button{font-family:inherit;cursor:pointer;}
+:focus-visible{outline:2.5px solid var(--blue-600);outline-offset:3px;border-radius:6px;}
+img{max-width:100%;display:block;}
+.mono{font-family:var(--font-mono);}
+
+/* ===== layout shells ===== */
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px;}
+@media(max-width:640px){.wrap{padding:0 18px;}}
+
+/* ===== header ===== */
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.86);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 28px;max-width:1160px;margin:0 auto;gap:20px;}
+.brand{display:flex;align-items:center;gap:10px;}
+.brand-mark{
+  width:38px;height:38px;border-radius:11px;
+  background:linear-gradient(135deg,var(--blue-600),var(--sky));
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;font-family:var(--font-mono);font-weight:600;font-size:14px;
+  box-shadow:0 6px 16px -6px rgba(21,94,239,.55);
+}
+.brand-text .name{font-family:var(--font-display);font-weight:700;font-size:16.5px;letter-spacing:.2px;}
+.brand-text .tag{font-size:11.5px;color:var(--muted);margin-top:1px;}
+nav.main-nav{display:flex;gap:4px;align-items:center;}
+nav.main-nav button{
+  background:none;border:none;padding:9px 14px;border-radius:10px;
+  font-size:14.5px;color:var(--muted);font-weight:500;transition:.15s;
+}
+nav.main-nav button:hover{background:#eef3ff;color:var(--blue-700);}
+nav.main-nav button.active{background:var(--blue-600);color:#fff;}
+.header-right{display:flex;align-items:center;gap:6px;}
+.icon-btn{
+  width:38px;height:38px;border-radius:10px;border:1px solid var(--line);
+  background:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;
+  position:relative;
+}
+.icon-btn .dot{position:absolute;top:6px;right:6px;width:7px;height:7px;border-radius:50%;background:var(--u6);border:1.5px solid #fff;}
+.avatar{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--u1),var(--blue-600));color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:600;font-size:14px;}
+.mobile-nav-toggle{display:none;background:none;border:1px solid var(--line);border-radius:10px;width:38px;height:38px;align-items:center;justify-content:center;font-size:18px;}
+@media(max-width:880px){
+  nav.main-nav{position:fixed;top:66px;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;padding:10px;border-bottom:1px solid var(--line);box-shadow:var(--shadow);display:none;gap:2px;}
+  nav.main-nav.open{display:flex;}
+  nav.main-nav button{text-align:left;}
+  .mobile-nav-toggle{display:flex;}
+}
+
+/* ===== generic sections ===== */
+.section{padding:56px 0;}
+.section-head{margin-bottom:28px;}
+.eyebrow{
+  font-family:var(--font-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--blue-600);font-weight:600;margin-bottom:8px;display:flex;align-items:center;gap:8px;
+}
+.eyebrow::before{content:"";width:16px;height:2px;background:var(--blue-600);display:inline-block;}
+h2.section-title{font-size:clamp(22px,3vw,30px);font-weight:700;margin:0 0 6px;}
+.section-desc{color:var(--muted);font-size:15px;max-width:620px;}
+
+/* ===== hero ===== */
+.hero{position:relative;padding:64px 0 30px;overflow:hidden;}
+.hero-glow{position:absolute;top:-160px;right:-120px;width:520px;height:520px;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,rgba(21,94,239,.16),rgba(14,165,233,.05) 60%,transparent 70%);
+  filter:blur(2px);pointer-events:none;}
+.hero-inner{position:relative;max-width:680px;}
+.hero-eyebrow{font-family:var(--font-mono);font-size:12.5px;color:var(--sky);letter-spacing:.1em;font-weight:600;
+  background:#eaf6ff;border:1px solid #cdeaff;display:inline-flex;padding:6px 12px;border-radius:100px;margin-bottom:18px;}
+.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.18;font-weight:700;margin:0 0 16px;}
+.hero h1 span{background:linear-gradient(100deg,var(--blue-600),var(--sky));-webkit-background-clip:text;background-clip:text;color:transparent;}
+.hero p{color:var(--muted);font-size:16px;max-width:520px;margin:0 0 26px;}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;border:none;border-radius:12px;
+  padding:13px 22px;font-weight:600;font-size:15px;transition:.15s;
+}
+.btn-primary{background:var(--blue-600);color:#fff;box-shadow:0 10px 24px -10px rgba(21,94,239,.6);}
+.btn-primary:hover{background:var(--blue-700);transform:translateY(-1px);}
+.btn-ghost{background:#fff;color:var(--blue-700);border:1.5px solid var(--line);}
+.btn-ghost:hover{border-color:var(--blue-600);}
+.btn-sm{padding:9px 16px;font-size:13.5px;border-radius:9px;}
+.btn-block{width:100%;justify-content:center;}
+
+/* circuit path (signature element) */
+.circuit-wrap{margin-top:44px;background:linear-gradient(180deg,#0b1e3d,#0e2650);border-radius:24px;padding:30px 26px 20px;position:relative;overflow:hidden;}
+.circuit-wrap::before{content:"";position:absolute;inset:0;
+  background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1px);
+  background-size:16px 16px;opacity:.5;}
+.circuit-head{display:flex;justify-content:space-between;align-items:center;color:#dbe7ff;position:relative;margin-bottom:6px;flex-wrap:wrap;gap:10px;}
+.circuit-head .t{font-family:var(--font-display);font-weight:600;font-size:15px;}
+.circuit-head .stat{font-family:var(--font-mono);font-size:13px;color:#8fb4ff;}
+#circuit-svg{width:100%;height:auto;display:block;position:relative;}
+.circuit-node{cursor:pointer;}
+.circuit-node circle.ring{fill:none;stroke-width:2;}
+.circuit-node text{font-family:var(--font-display);font-size:11px;fill:#dbe7ff;font-weight:500;}
+.circuit-node .num{font-family:var(--font-mono);font-size:9.5px;fill:#7f9cd6;}
+.circuit-node:hover .ring{stroke-width:3;}
+
+/* ===== overview cards ===== */
+.grid-7{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;}
+.unit-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px;transition:.18s;position:relative;overflow:hidden;
+}
+.unit-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:transparent;}
+.unit-card .bar{position:absolute;top:0;left:0;right:0;height:4px;background:var(--c,var(--blue-600));}
+.unit-card .ic{
+  width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:21px;
+  background:color-mix(in srgb, var(--c,var(--blue-600)) 14%, white);margin-bottom:14px;
+}
+.unit-card .kicker{font-family:var(--font-mono);font-size:11.5px;color:var(--c,var(--blue-600));font-weight:600;letter-spacing:.06em;text-transform:uppercase;}
+.unit-card h3{font-size:16.5px;margin:5px 0 8px;}
+.unit-card p{color:var(--muted);font-size:13.5px;margin:0 0 16px;min-height:38px;}
+.unit-card .meta{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--muted);}
+.unit-card .meta .mono{color:var(--c,var(--blue-600));font-weight:600;}
+.progress-mini{height:5px;background:#eef1f8;border-radius:100px;margin-top:12px;overflow:hidden;}
+.progress-mini i{display:block;height:100%;background:var(--c,var(--blue-600));border-radius:100px;}
+
+/* progress summary card */
+.progress-summary{
+  display:flex;gap:26px;align-items:center;background:var(--card);border:1px solid var(--line);
+  border-radius:var(--radius);padding:24px 26px;flex-wrap:wrap;
+}
+.ring-progress{position:relative;width:82px;height:82px;flex:none;}
+.ring-progress svg{transform:rotate(-90deg);}
+.ring-progress .pct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-weight:600;font-size:16px;color:var(--blue-700);}
+.progress-summary .txt{flex:1;min-width:220px;}
+.progress-summary .txt .h{font-family:var(--font-display);font-weight:600;font-size:16px;margin-bottom:4px;}
+.progress-summary .txt .s{color:var(--muted);font-size:13.5px;}
+
+/* lessons overview */
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:24px;}
+.search-box{
+  flex:1;min-width:220px;display:flex;align-items:center;gap:9px;background:#fff;border:1.5px solid var(--line);
+  border-radius:12px;padding:11px 15px;
+}
+.search-box input{border:none;outline:none;font-size:14.5px;width:100%;font-family:inherit;background:transparent;}
+.chips{display:flex;gap:8px;flex-wrap:wrap;}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:100px;padding:8px 15px;font-size:13.5px;color:var(--muted);font-weight:500;}
+.chip.active{background:var(--blue-600);border-color:var(--blue-600);color:#fff;}
+
+/* unit detail */
+.unit-hero{border-radius:var(--radius);padding:32px;color:#fff;position:relative;overflow:hidden;background:var(--c,var(--blue-600));margin-bottom:26px;}
+.unit-hero::after{content:"";position:absolute;right:-40px;top:-40px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.12);}
+.unit-hero .kicker{font-family:var(--font-mono);font-size:12.5px;opacity:.85;letter-spacing:.08em;text-transform:uppercase;}
+.unit-hero h1{font-size:clamp(22px,3.4vw,30px);margin:8px 0 10px;position:relative;}
+.unit-hero p{opacity:.92;max-width:520px;font-size:14.5px;position:relative;margin:0;}
+.lesson-row{
+  display:flex;align-items:center;gap:16px;background:#fff;border:1px solid var(--line);border-radius:14px;
+  padding:16px 18px;margin-bottom:12px;transition:.15s;
+}
+.lesson-row:hover{border-color:var(--c,var(--blue-600));}
+.lesson-row .status{width:26px;height:26px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:13px;}
+.status.done{background:var(--c,var(--blue-600));color:#fff;}
+.status.todo{border:2px solid var(--line);color:transparent;}
+.lesson-row .lname{font-weight:600;font-size:14.5px;flex:1;}
+.lesson-row .ldur{font-family:var(--font-mono);font-size:12px;color:var(--muted);}
+.quiz-cta{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  background:#eef3ff;border:1.5px dashed #b9cdfb;border-radius:16px;padding:20px 22px;margin-top:22px;
+}
+.quiz-cta .l{font-weight:600;font-size:14.5px;}
+.quiz-cta .s{color:var(--muted);font-size:13px;margin-top:2px;}
+
+/* lesson page */
+.lesson-layout{display:grid;grid-template-columns:250px 1fr;gap:26px;align-items:start;}
+@media(max-width:820px){.lesson-layout{grid-template-columns:1fr;}}
+.lesson-side{
+  background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;position:sticky;top:88px;
+}
+.lesson-side .u{font-family:var(--font-mono);font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px;}
+.lesson-side h4{margin:0 0 14px;font-size:15px;}
+.side-link{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;font-size:13.5px;color:var(--muted);font-weight:500;margin-bottom:2px;}
+.side-link .dot2{width:8px;height:8px;border-radius:50%;border:2px solid var(--line);flex:none;}
+.side-link.done .dot2{background:var(--c,var(--blue-600));border-color:var(--c,var(--blue-600));}
+.side-link.active{background:#eef3ff;color:var(--blue-700);}
+.side-link.active .dot2{background:var(--blue-600);border-color:var(--blue-600);}
+.lesson-content{background:#fff;border:1px solid var(--line);border-radius:18px;padding:34px;}
+@media(max-width:640px){.lesson-content{padding:22px;}}
+.lesson-content .lc-kicker{font-family:var(--font-mono);font-size:12px;color:var(--c,var(--blue-600));font-weight:600;}
+.lesson-content h1{font-size:24px;margin:8px 0 20px;}
+.lesson-content h3{font-size:16px;margin:26px 0 10px;}
+.lesson-content p{color:#334155;font-size:14.8px;}
+.illo{
+  border-radius:14px;background:linear-gradient(135deg,color-mix(in srgb, var(--c,var(--blue-600)) 18%, white),color-mix(in srgb, var(--c,var(--blue-600)) 6%, white));
+  border:1px solid var(--line);height:170px;display:flex;align-items:center;justify-content:center;font-size:52px;margin:18px 0 24px;
+}
+.taglist{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 6px;}
+.tag-pill{background:#f5f8fd;border:1px solid var(--line);border-radius:100px;padding:9px 15px;font-size:13.5px;display:flex;align-items:center;gap:8px;font-weight:500;}
+.activity-box{background:#f8fafc;border:1.5px solid var(--line);border-radius:16px;padding:22px;margin:28px 0;}
+.activity-box .h{font-family:var(--font-mono);font-size:12px;color:var(--blue-600);font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;}
+.activity-box .q{font-weight:600;font-size:15px;margin-bottom:14px;}
+.opt-list{display:flex;flex-direction:column;gap:8px;}
+.opt{
+  text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:11px;padding:11px 14px;font-size:14px;
+  display:flex;align-items:center;gap:10px;
+}
+.opt:hover{border-color:var(--blue-500);}
+.opt.correct{border-color:#16a34a;background:#f0fdf4;}
+.opt.wrong{border-color:#dc2626;background:#fef2f2;}
+.opt .k{width:20px;height:20px;border-radius:6px;border:1.5px solid var(--line);flex:none;display:flex;align-items:center;justify-content:center;font-size:11px;font-family:var(--font-mono);color:var(--muted);}
+.feedback{margin-top:12px;padding:12px 14px;border-radius:10px;font-size:13.8px;font-weight:500;display:none;}
+.feedback.show{display:block;}
+.feedback.ok{background:#f0fdf4;color:#166534;}
+.feedback.bad{background:#fef2f2;color:#991b1b;}
+.lesson-nav{display:flex;justify-content:space-between;margin-top:30px;gap:10px;flex-wrap:wrap;}
+
+/* law page */
+.law-callout{background:#fff7ed;border:1.5px solid #fde3c0;border-radius:14px;padding:16px 18px;display:flex;gap:12px;margin-bottom:22px;}
+.law-callout .ic{font-size:20px;}
+.law-callout p{margin:0;font-size:13.6px;color:#7c4a12;}
+.accordion{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:14px;background:#fff;}
+.acc-head{width:100%;background:#fff;border:none;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:14.5px;text-align:left;}
+.acc-body{padding:0 18px 18px;color:var(--muted);font-size:13.8px;display:none;}
+.acc-body.open{display:block;}
+.acc-body ul{margin:6px 0 0;padding-left:18px;}
+.acc-body li{margin-bottom:6px;}
+
+/* quiz */
+.quiz-shell{max-width:640px;margin:0 auto;}
+.quiz-progress-bar{height:6px;background:#eef1f8;border-radius:100px;overflow:hidden;margin-bottom:26px;}
+.quiz-progress-bar i{display:block;height:100%;background:var(--blue-600);}
+.quiz-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;font-family:var(--font-mono);font-size:13px;color:var(--muted);}
+.quiz-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;}
+.quiz-card .q{font-size:17px;font-weight:600;margin-bottom:18px;}
+.quiz-footer{display:flex;justify-content:flex-end;margin-top:20px;}
+.result-card{text-align:center;background:#fff;border:1px solid var(--line);border-radius:20px;padding:44px 30px;}
+.result-card .emoji{font-size:44px;margin-bottom:10px;}
+.result-card .score{font-family:var(--font-mono);font-size:44px;font-weight:700;color:var(--blue-700);margin:6px 0 2px;}
+.result-card .pct{color:var(--muted);font-size:14px;margin-bottom:14px;}
+.badge-pass{display:inline-flex;align-items:center;gap:6px;background:#f0fdf4;color:#166534;padding:7px 16px;border-radius:100px;font-size:13.5px;font-weight:600;}
+.badge-fail{display:inline-flex;align-items:center;gap:6px;background:#fef2f2;color:#991b1b;padding:7px 16px;border-radius:100px;font-size:13.5px;font-weight:600;}
+.result-actions{display:flex;gap:10px;justify-content:center;margin-top:22px;flex-wrap:wrap;}
+
+/* media page */
+.media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;}
+.media-cat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;}
+.media-cat .ic{width:44px;height:44px;border-radius:12px;background:#eef3ff;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:14px;}
+.media-cat h3{font-size:15.5px;margin:0 0 6px;}
+.media-cat p{color:var(--muted);font-size:13px;margin:0 0 14px;}
+.media-item{display:flex;justify-content:space-between;align-items:center;font-size:13px;padding:9px 0;border-top:1px solid var(--line);color:var(--ink);}
+.media-item:first-of-type{border-top:none;}
+.media-item .dur{color:var(--muted);font-family:var(--font-mono);font-size:11.5px;}
+
+/* footer */
+footer{border-top:1px solid var(--line);margin-top:60px;padding:34px 0;color:var(--muted);font-size:13px;}
+.footer-inner{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+
+/* certificate */
+.cert-wrap{max-width:640px;margin:0 auto;text-align:center;}
+.cert-box{border:2px solid var(--blue-600);border-radius:20px;padding:50px 34px;background:linear-gradient(180deg,#fff,#f5f8fd);position:relative;}
+.cert-box::before{content:"";position:absolute;inset:10px;border:1px dashed #b9cdfb;border-radius:14px;}
+.cert-box .ic{font-size:40px;}
+.cert-box h2{font-size:24px;margin:14px 0 4px;}
+.cert-box .name{font-family:var(--font-display);font-size:20px;color:var(--blue-700);margin:14px 0;font-weight:700;}
+.locked{text-align:center;padding:60px 20px;color:var(--muted);}
+.locked .ic{font-size:40px;margin-bottom:12px;}
+
+.hidden{display:none !important;}
+.empty-note{color:var(--muted);font-size:13.5px;text-align:center;padding:30px;}
+@media (prefers-reduced-motion: reduce){*{transition:none !important; scroll-behavior:auto !important;}}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="header-inner">
+    <div class="brand" role="button" tabindex="0" onclick="nav('home')">
+      <div class="brand-mark">DC</div>
+      <div class="brand-text">
+        <div class="name">Digital Career</div>
+        <div class="tag">การประยุกต์ใช้เทคโนโลยีดิจิทัลในอาชีพ</div>
+      </div>
+    </div>
+    <nav class="main-nav" id="mainNav">
+      <button data-view="home" onclick="nav('home')">🏠 หน้าหลัก</button>
+      <button data-view="lessons" onclick="nav('lessons')">📚 บทเรียน</button>
+      <button data-view="quizzes" onclick="nav('quizzes')">📝 แบบทดสอบ</button>
+      <button data-view="media" onclick="nav('media')">🎬 สื่อการเรียนรู้</button>
+      <button data-view="about" onclick="nav('about')">ℹ️ เกี่ยวกับรายวิชา</button>
+    </nav>
+    <div class="header-right">
+      <button class="mobile-nav-toggle" onclick="toggleMobileNav()" aria-label="เมนู">☰</button>
+      <button class="icon-btn" title="การแจ้งเตือน" onclick="alert('ยังไม่มีการแจ้งเตือนใหม่')">🔔<span class="dot"></span></button>
+      <div class="avatar" title="โปรไฟล์ผู้เรียน" onclick="nav('home')">น</div>
+    </div>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>© 2569 Digital Career — สื่อการเรียนรู้เพื่อการประยุกต์ใช้เทคโนโลยีดิจิทัลในอาชีพ</span>
+    <span class="mono">v1.0</span>
+  </div>
+</footer>
+
+<script>
+/* ============ DATA ============ */
+const COLORS = {1:'--u1',2:'--u2',3:'--u3',4:'--u4',5:'--u5',6:'--u6',7:'--u7'};
+
+const UNITS = [
+ {id:1, icon:'📱', name:'ความรู้พื้นฐานดิจิทัล', tag:'พื้นฐาน', desc:'เรียนรู้พื้นฐานและพัฒนาการของเทคโนโลยีดิจิทัล รวมถึงอุปกรณ์และระบบปฏิบัติการ',
+   lessons:[
+     {id:'1.1', title:'พัฒนาการของเทคโนโลยีดิจิทัล', dur:15,
+       body:['เทคโนโลยีดิจิทัล คือการประมวลผลและจัดเก็บข้อมูลในรูปแบบเลขฐานสอง (0 และ 1) ซึ่งเข้ามาแทนที่ระบบแอนะล็อกในเกือบทุกอุตสาหกรรม ตั้งแต่การสื่อสาร การเงิน ไปจนถึงการทำงานในชีวิตประจำวัน',
+              'พัฒนาการของเทคโนโลยีดิจิทัลเริ่มจากคอมพิวเตอร์ขนาดใหญ่ในองค์กร สู่คอมพิวเตอร์ส่วนบุคคล อินเทอร์เน็ต และปัจจุบันคือยุคของอุปกรณ์พกพาและปัญญาประดิษฐ์ที่เชื่อมต่อกันตลอดเวลา',
+              'การเข้าใจพัฒนาการเหล่านี้ช่วยให้ผู้เรียนมองเห็นทิศทางของเทคโนโลยีในอนาคต และเตรียมทักษะที่จำเป็นสำหรับการทำงานในตลาดแรงงานยุคดิจิทัล'],
+       illo:'🧭'},
+     {id:'1.2', title:'อุปกรณ์และระบบปฏิบัติการ', dur:15,
+       body:['อุปกรณ์ดิจิทัลในปัจจุบันมีหลากหลายรูปแบบ ทั้งคอมพิวเตอร์ตั้งโต๊ะ แล็ปท็อป แท็บเล็ต และสมาร์ตโฟน แต่ละชนิดเหมาะกับลักษณะงานที่แตกต่างกัน',
+              'ระบบปฏิบัติการ (Operating System) เป็นซอฟต์แวร์หลักที่ควบคุมการทำงานของฮาร์ดแวร์และจัดการทรัพยากรของเครื่อง เช่น Windows, macOS, Android และ iOS',
+              'การเลือกอุปกรณ์และระบบปฏิบัติการที่เหมาะสมกับลักษณะงาน จะช่วยเพิ่มประสิทธิภาพในการทำงานและลดปัญหาความเข้ากันไม่ได้ของซอฟต์แวร์'],
+       illo:'💻'}
+   ],
+   activity:{q:'คุณต้องเลือกอุปกรณ์พกพาเพื่อพิมพ์งานและเข้าประชุมออนไลน์ระหว่างเดินทาง จะเลือกอุปกรณ์ใด?',
+     opts:['เครื่องพิมพ์ดีดแบบกลไก','แล็ปท็อปน้ำหนักเบา','โทรทัศน์เครื่องเล็ก','เครื่องคิดเลขตั้งโต๊ะ'], correct:1,
+     fb:'แล็ปท็อปพกพาได้สะดวก รองรับทั้งการพิมพ์งานและการประชุมออนไลน์ในเครื่องเดียว'}
+ },
+ {id:2, icon:'☁️', name:'การประมวลผลระบบคลาวด์', tag:'Cloud', desc:'เรียนรู้ Cloud Computing และการจัดเก็บข้อมูลออนไลน์',
+   lessons:[
+     {id:'2.1', title:'แนวคิดของ Cloud Computing', dur:15,
+       body:['Cloud Computing คือรูปแบบการให้บริการทรัพยากรด้านคอมพิวเตอร์ผ่านเครือข่ายอินเทอร์เน็ต เช่น พื้นที่จัดเก็บข้อมูล กำลังประมวลผล และซอฟต์แวร์ โดยผู้ใช้ไม่จำเป็นต้องลงทุนซื้อเซิร์ฟเวอร์เอง',
+              'ประเภทของ Cloud แบ่งออกเป็น Public Cloud ที่ให้บริการแก่บุคคลทั่วไป, Private Cloud ที่ใช้งานเฉพาะภายในองค์กร และ Hybrid Cloud ที่ผสมผสานทั้งสองแบบเข้าด้วยกัน',
+              'ข้อดีของ Cloud Computing คือความยืดหยุ่น ประหยัดต้นทุน และสามารถขยายทรัพยากรได้ตามความต้องการโดยไม่ต้องลงทุนฮาร์ดแวร์เพิ่ม'],
+       illo:'☁️',
+       tags:['Public Cloud','Private Cloud','Hybrid Cloud']},
+     {id:'2.2', title:'การจัดเก็บข้อมูลออนไลน์ (Cloud Storage)', dur:15,
+       body:['Cloud Storage คือบริการจัดเก็บไฟล์บนอินเทอร์เน็ต ทำให้สามารถเข้าถึงข้อมูลได้จากทุกอุปกรณ์ที่เชื่อมต่ออินเทอร์เน็ต โดยไม่ต้องพกพาสื่อบันทึกข้อมูลติดตัว',
+              'บริการที่เป็นที่นิยม เช่น Google Drive, OneDrive และ Dropbox ซึ่งรองรับการแชร์ไฟล์และการทำงานร่วมกันแบบเรียลไทม์',
+              'ข้อควรระวังคือการตั้งค่าสิทธิ์การเข้าถึงไฟล์ให้เหมาะสม เพื่อป้องกันข้อมูลรั่วไหลไปยังผู้ที่ไม่เกี่ยวข้อง'],
+       illo:'🗂️'}
+   ],
+   activity:{q:'หากคุณต้องทำงานร่วมกับเพื่อน 5 คน และทุกคนอยู่คนละสถานที่ คุณจะเลือกใช้เทคโนโลยีใด?',
+     opts:['USB Flash Drive','Cloud Storage','แผ่น CD','ส่งไฟล์ผ่าน Bluetooth'], correct:1,
+     fb:'Cloud Storage ช่วยให้สามารถจัดเก็บและแชร์ไฟล์ผ่านอินเทอร์เน็ตได้ โดยไม่ต้องอยู่ในสถานที่เดียวกัน'}
+ },
+ {id:3, icon:'👥', name:'การทำงานร่วมกันแบบออนไลน์', tag:'พื้นฐาน', desc:'เรียนรู้เครื่องมือสำหรับการทำงานร่วมกัน เช่น Google Docs, Microsoft 365, Zoom และ Teams',
+   lessons:[
+     {id:'3.1', title:'เครื่องมือทำงานร่วมกัน (Google Docs, Microsoft 365)', dur:15,
+       body:['เครื่องมือทำงานร่วมกันแบบออนไลน์ เช่น Google Docs และ Microsoft 365 ช่วยให้ผู้ใช้หลายคนแก้ไขเอกสารเดียวกันได้พร้อมกันแบบเรียลไทม์',
+              'ระบบจะบันทึกประวัติการแก้ไขอัตโนมัติ ทำให้สามารถย้อนดูหรือกู้คืนเวอร์ชันก่อนหน้าได้เมื่อจำเป็น',
+              'การใช้ความคิดเห็น (Comment) และการกล่าวถึง (Mention) ช่วยให้ทีมสื่อสารกันได้โดยตรงในเนื้อหางาน ลดความสับสนจากการส่งไฟล์ไปมา'],
+       illo:'📝'},
+     {id:'3.2', title:'การประชุมออนไลน์ (Zoom, Teams)', dur:15,
+       body:['แพลตฟอร์มประชุมออนไลน์ เช่น Zoom และ Microsoft Teams ช่วยให้ทีมงานพูดคุย แชร์หน้าจอ และประชุมได้โดยไม่ต้องเดินทาง',
+              'ฟีเจอร์สำคัญ ได้แก่ การแชร์หน้าจอ ห้องย่อย (Breakout Room) และการบันทึกการประชุมเพื่อทบทวนภายหลัง',
+              'มารยาทพื้นฐานในการประชุมออนไลน์ เช่น ปิดไมโครโฟนเมื่อไม่ได้พูด และตรวจสอบสภาพแวดล้อมก่อนเริ่มประชุม จะช่วยให้การประชุมมีประสิทธิภาพมากขึ้น'],
+       illo:'🖥️'}
+   ],
+   activity:{q:'ทีมของคุณอยู่คนละจังหวัด และต้องแก้ไขเอกสารร่วมกันแบบเรียลไทม์ ควรใช้เครื่องมือใด?',
+     opts:['ส่งไฟล์ Word ทางอีเมลทีละคน','Google Docs','พิมพ์เอกสารแล้วส่งไปรษณีย์','บันทึกไฟล์ไว้ในเครื่องแล้วนัดเจอ'], correct:1,
+     fb:'Google Docs ให้ทุกคนแก้ไขเอกสารเดียวกันพร้อมกันได้แบบเรียลไทม์ ลดปัญหาไฟล์หลายเวอร์ชัน'}
+ },
+ {id:4, icon:'📊', name:'การจัดการข้อมูลขนาดใหญ่', tag:'Data', desc:'ทำความเข้าใจ Big Data และการนำข้อมูลมาวิเคราะห์เพื่อใช้ในการประกอบอาชีพ',
+   lessons:[
+     {id:'4.1', title:'Big Data คืออะไร', dur:15,
+       body:['Big Data หมายถึงข้อมูลปริมาณมหาศาลที่เกิดขึ้นอย่างต่อเนื่อง มีความหลากหลายของรูปแบบ และเปลี่ยนแปลงอย่างรวดเร็ว จนเครื่องมือจัดการข้อมูลแบบดั้งเดิมรองรับได้ยาก',
+              'คุณลักษณะสำคัญของ Big Data มักอธิบายด้วย 3V ได้แก่ Volume (ปริมาณ) Velocity (ความเร็ว) และ Variety (ความหลากหลาย)',
+              'แหล่งที่มาของ Big Data มีหลายรูปแบบ เช่น ข้อมูลจากโซเชียลมีเดีย เซนเซอร์อุปกรณ์ IoT และธุรกรรมการซื้อขายออนไลน์'],
+       illo:'📈'},
+     {id:'4.2', title:'การวิเคราะห์ข้อมูลเพื่อการทำงาน', dur:15,
+       body:['การวิเคราะห์ข้อมูล (Data Analysis) คือกระบวนการนำข้อมูลดิบมาประมวลผลเพื่อค้นหารูปแบบและแนวโน้มที่เป็นประโยชน์ต่อการตัดสินใจ',
+              'ธุรกิจสามารถใช้ข้อมูลยอดขาย พฤติกรรมลูกค้า และแนวโน้มตลาด เพื่อวางแผนกลยุทธ์และปรับปรุงการให้บริการได้อย่างแม่นยำขึ้น',
+              'การใช้ข้อมูลควรคำนึงถึงความถูกต้องและความเป็นส่วนตัวของเจ้าของข้อมูลอยู่เสมอ เพื่อให้การวิเคราะห์เป็นไปอย่างมีจริยธรรม'],
+       illo:'🔍'}
+   ],
+   activity:{q:'ร้านค้าออนไลน์อยากรู้ว่าสินค้าใดขายดีที่สุดช่วงเทศกาล ควรทำอย่างไร?',
+     opts:['เดาจากความรู้สึก','วิเคราะห์ข้อมูลยอดขายย้อนหลัง','หยุดขายสินค้าทุกชนิด','ลดราคาสินค้าทุกชิ้นทันที'], correct:1,
+     fb:'การวิเคราะห์ข้อมูลยอดขายย้อนหลังช่วยให้เห็นแนวโน้มที่แท้จริงและตัดสินใจได้แม่นยำกว่าการคาดเดา'}
+ },
+ {id:5, icon:'🎨', name:'การสร้างสื่อดิจิทัล', tag:'Media', desc:'เรียนรู้การออกแบบ Infographic และการผลิตวิดีโอสั้น',
+   lessons:[
+     {id:'5.1', title:'การออกแบบ Infographic', dur:15,
+       body:['Infographic คือการนำเสนอข้อมูลหรือแนวคิดที่ซับซ้อนให้อยู่ในรูปแบบภาพที่เข้าใจง่ายและน่าสนใจ',
+              'องค์ประกอบสำคัญของ Infographic ที่ดี ได้แก่ การจัดลำดับข้อมูล การเลือกสีที่สอดคล้องกับเนื้อหา และการใช้ไอคอนหรือกราฟที่สื่อความหมายชัดเจน',
+              'เครื่องมือออกแบบยอดนิยม เช่น Canva ช่วยให้ผู้เริ่มต้นสามารถสร้าง Infographic ได้โดยไม่ต้องมีพื้นฐานด้านกราฟิกดีไซน์'],
+       illo:'🖼️'},
+     {id:'5.2', title:'การผลิตวิดีโอสั้น', dur:15,
+       body:['วิดีโอสั้นเป็นสื่อที่ได้รับความนิยมสูงในการสื่อสารบนแพลตฟอร์มออนไลน์ เนื่องจากดึงดูดความสนใจได้รวดเร็วในเวลาจำกัด',
+              'ขั้นตอนพื้นฐานของการผลิตวิดีโอ ได้แก่ การวางบท (Script) การถ่ายทำ และการตัดต่อให้เนื้อหากระชับตรงประเด็น',
+              'การเลือกเพลงประกอบ ตัวอักษร และจังหวะการตัดต่อที่เหมาะสม จะช่วยเพิ่มความน่าสนใจและรักษาผู้ชมให้ดูจนจบ'],
+       illo:'🎬'}
+   ],
+   activity:{q:'ต้องการอธิบายขั้นตอนสมัครงานออนไลน์ให้เข้าใจง่ายในโพสต์เดียว ควรใช้สื่อรูปแบบใด?',
+     opts:['Infographic','ไฟล์เสียงความยาว 1 ชั่วโมง','เอกสาร Word ล้วนไม่มีภาพ','ไม่ต้องอธิบายเพิ่มเติม'], correct:0,
+     fb:'Infographic นำเสนอขั้นตอนเป็นภาพลำดับที่เข้าใจง่ายและเหมาะกับการโพสต์ครั้งเดียว'}
+ },
+ {id:6, icon:'🔐', name:'ความมั่นคงปลอดภัยไซเบอร์', tag:'Security', desc:'เรียนรู้ภัยคุกคาม การตั้งรหัสผ่าน และการปกป้องข้อมูลส่วนบุคคล',
+   lessons:[
+     {id:'6.1', title:'ภัยคุกคามทางไซเบอร์', dur:15,
+       body:['ภัยคุกคามทางไซเบอร์มีหลายรูปแบบ เช่น มัลแวร์ (Malware) ที่แฝงตัวเข้าทำลายระบบ และฟิชชิ่ง (Phishing) ที่หลอกลวงให้เปิดเผยข้อมูลส่วนตัว',
+              'ผู้ไม่หวังดีมักใช้อีเมลหรือข้อความปลอมที่ดูน่าเชื่อถือ เพื่อหลอกให้เหยื่อคลิกลิงก์อันตรายหรือกรอกข้อมูลสำคัญ',
+              'การสังเกตความผิดปกติ เช่น ผู้ส่งที่ไม่คุ้นเคย ลิงก์ที่ดูแปลกตา หรือข้อความเร่งรัดให้รีบตัดสินใจ ช่วยลดความเสี่ยงจากการตกเป็นเหยื่อได้'],
+       illo:'🛡️'},
+     {id:'6.2', title:'การตั้งรหัสผ่านและปกป้องข้อมูลส่วนบุคคล', dur:15,
+       body:['รหัสผ่านที่ปลอดภัยควรมีความยาวเพียงพอ ผสมตัวอักษร ตัวเลข และสัญลักษณ์ และไม่ใช้ซ้ำกันในหลายบัญชี',
+              'การยืนยันตัวตนสองขั้นตอน (Two-Factor Authentication หรือ 2FA) เพิ่มความปลอดภัยอีกชั้น แม้รหัสผ่านจะรั่วไหลก็ยังป้องกันการเข้าถึงบัญชีได้',
+              'การจำกัดการเปิดเผยข้อมูลส่วนตัวบนโซเชียลมีเดีย และตรวจสอบการตั้งค่าความเป็นส่วนตัวอย่างสม่ำเสมอ ช่วยลดความเสี่ยงจากการถูกนำข้อมูลไปใช้ในทางที่ผิด'],
+       illo:'🔑',
+       tags:['รหัสผ่านคาดเดายาก','2FA','จำกัดการเปิดเผยข้อมูล']}
+   ],
+   activity:{q:'ได้รับอีเมลแจ้งว่าบัญชีธนาคารมีปัญหา และให้กดลิงก์เพื่อยืนยันตัวตนด่วน ควรทำอย่างไร?',
+     opts:['กดลิงก์และกรอกข้อมูลทันที','ตรวจสอบผู้ส่งและไม่กดลิงก์ที่ไม่น่าเชื่อถือ','ส่งรหัสผ่านให้ทางอีเมลตอบกลับ','เพิกเฉยโดยไม่แจ้งใครเลย'], correct:1,
+     fb:'ควรตรวจสอบแหล่งที่มาของอีเมลก่อนเสมอ และติดต่อธนาคารผ่านช่องทางที่เป็นทางการแทนการกดลิงก์ในอีเมล'}
+ },
+ {id:7, icon:'⚖️', name:'กฎหมายและ พ.ร.บ.คอมพิวเตอร์', tag:'Law', desc:'เรียนรู้กฎหมายเกี่ยวกับการใช้คอมพิวเตอร์และ PDPA',
+   lessons:[
+     {id:'7.1', title:'พ.ร.บ.คอมพิวเตอร์', dur:15,
+       body:['พระราชบัญญัติว่าด้วยการกระทำความผิดเกี่ยวกับคอมพิวเตอร์ เป็นกฎหมายที่กำหนดฐานความผิดเกี่ยวกับการเข้าถึงระบบหรือข้อมูลคอมพิวเตอร์โดยไม่ได้รับอนุญาต',
+              'ตัวอย่างการกระทำที่เข้าข่ายความผิด ได้แก่ การเผยแพร่ข้อมูลอันเป็นเท็จที่ก่อให้เกิดความเสียหาย และการเข้าถึงระบบของผู้อื่นโดยไม่ได้รับอนุญาต',
+              'บทลงโทษของความผิดตามกฎหมายนี้มีทั้งโทษปรับและจำคุก ขึ้นอยู่กับลักษณะและความร้ายแรงของการกระทำ'],
+       illo:'⚖️', law:true},
+     {id:'7.2', title:'PDPA', dur:15,
+       body:['PDPA หรือกฎหมายคุ้มครองข้อมูลส่วนบุคคล กำหนดหลักเกณฑ์การเก็บ ใช้ และเปิดเผยข้อมูลส่วนบุคคลของผู้อื่นให้เป็นไปอย่างเหมาะสมและได้รับความยินยอม',
+              'ข้อมูลส่วนบุคคลที่มีความละเอียดอ่อน เช่น ข้อมูลสุขภาพ ศาสนา และเชื้อชาติ ได้รับการคุ้มครองเป็นพิเศษภายใต้กฎหมายนี้',
+              'เจ้าของข้อมูลมีสิทธิที่จะรับทราบ เข้าถึง ขอแก้ไข หรือขอให้ลบข้อมูลส่วนบุคคลของตนได้ตามที่กฎหมายกำหนด'],
+       illo:'🗝️', law:true}
+   ],
+   activity:{q:'เพื่อนโพสต์รูปคุณโดยไม่ได้รับอนุญาตพร้อมข้อความเท็จ คุณควรทำอย่างไรตามสิทธิที่กฎหมายคุ้มครอง?',
+     opts:['เพิกเฉยไปเอง','ขอให้ลบโพสต์และใช้สิทธิตามกฎหมายที่เกี่ยวข้อง','โพสต์ตอบโต้ด้วยข้อความเท็จเช่นกัน','เข้าไปลบโพสต์จากบัญชีเพื่อนโดยไม่ขออนุญาต'], correct:1,
+     fb:'ควรขอให้ลบเนื้อหาที่ไม่เป็นจริงก่อน และหากไม่ได้รับความร่วมมือ สามารถใช้สิทธิตามกฎหมายที่เกี่ยวข้องเพื่อคุ้มครองตนเองได้'}
+ }
+];
+
+const QUIZZES = {
+ 1:[
+  {q:'เทคโนโลยีดิจิทัลหมายถึงข้อใด?', opts:['การประมวลผลข้อมูลด้วยระบบเลขฐานสอง','การเขียนด้วยลายมือ','การพิมพ์เอกสารด้วยกระดาษ','การส่งโทรเลข'], a:0},
+  {q:'อุปกรณ์ใดจัดเป็นอุปกรณ์ดิจิทัล?', opts:['เครื่องพิมพ์ดีดกลไก','สมาร์ตโฟน','วิทยุ AM รุ่นเก่า','นาฬิกาแบบเข็ม'], a:1},
+  {q:'ระบบปฏิบัติการ (OS) ทำหน้าที่ใด?', opts:['จัดการทรัพยากรและควบคุมการทำงานของอุปกรณ์','เก็บเอกสารกระดาษ','ผลิตกระแสไฟฟ้า','พิมพ์รายงานอัตโนมัติ'], a:0},
+  {q:'ข้อใดไม่ใช่ระบบปฏิบัติการ?', opts:['Windows','macOS','Android','Microsoft Word'], a:3},
+  {q:'การรู้เท่าทันดิจิทัลสำคัญเพราะเหตุใด?', opts:['ช่วยใช้เทคโนโลยีอย่างปลอดภัยและมีประสิทธิภาพ','ทำให้ต้องเลิกใช้อินเทอร์เน็ต','ไม่จำเป็นต่อการทำงาน','ใช้ได้เฉพาะกับเด็กเท่านั้น'], a:0}
+ ],
+ 2:[
+  {q:'Cloud Computing หมายถึงอะไร?', opts:['การใช้งานคอมพิวเตอร์โดยไม่ใช้อินเทอร์เน็ต','การให้บริการทรัพยากรคอมพิวเตอร์ผ่านเครือข่ายอินเทอร์เน็ต','การสร้างคอมพิวเตอร์เครื่องใหม่','การเก็บข้อมูลไว้ใน USB'], a:1},
+  {q:'Cloud ประเภทใดใช้งานเฉพาะภายในองค์กร?', opts:['Public Cloud','Private Cloud','Free Cloud','Open Cloud'], a:1},
+  {q:'ข้อดีของ Cloud Storage คือข้อใด?', opts:['เข้าถึงข้อมูลได้ทุกที่ที่มีอินเทอร์เน็ต','ต้องพกฮาร์ดดิสก์ตลอดเวลา','เก็บข้อมูลได้เฉพาะเครื่องเดียว','ไม่มีการสำรองข้อมูลใด ๆ'], a:0},
+  {q:'Public Cloud เหมาะกับกลุ่มใดมากที่สุด?', opts:['องค์กรที่ต้องควบคุมเซิร์ฟเวอร์เองทั้งหมด','ผู้ใช้ทั่วไปที่ต้องการความสะดวกและประหยัดต้นทุน','หน่วยงานที่ห้ามเชื่อมต่ออินเทอร์เน็ต','ผู้ที่ไม่ต้องการแชร์ข้อมูลเลย'], a:1},
+  {q:'Hybrid Cloud คือรูปแบบใด?', opts:['การผสมผสานระหว่าง Public และ Private Cloud','การใช้ Cloud ฟรีเท่านั้น','การไม่ใช้ Cloud เลย','การเก็บข้อมูลในกระดาษแทนดิจิทัล'], a:0}
+ ],
+ 3:[
+  {q:'เครื่องมือใดใช้แก้ไขเอกสารร่วมกันแบบเรียลไทม์?', opts:['เครื่องแฟกซ์','Google Docs','เครื่องพิมพ์ดีด','วิทยุสื่อสาร'], a:1},
+  {q:'การประชุมออนไลน์มีข้อดีอย่างไร?', opts:['ประหยัดเวลาและค่าใช้จ่ายในการเดินทาง','ต้องเดินทางไกลขึ้น','ใช้เวลานานกว่าประชุมปกติเสมอ','ไม่สามารถบันทึกการประชุมได้'], a:0},
+  {q:'Microsoft Teams ใช้สำหรับสิ่งใด?', opts:['สื่อสารและทำงานร่วมกันในทีม','ตัดต่อวิดีโอมืออาชีพ','ออกแบบกราฟิก','คำนวณบัญชีองค์กร'], a:0},
+  {q:'ข้อควรปฏิบัติเมื่อประชุมออนไลน์คือข้อใด?', opts:['เปิดไมโครโฟนตลอดเวลาแม้ไม่ได้พูด','ปิดไมโครโฟนเมื่อไม่ได้พูด','ปิดกล้องและไมค์ตลอดการประชุม','ออกจากห้องประชุมโดยไม่แจ้ง'], a:1},
+  {q:'การแชร์หน้าจอมีประโยชน์อย่างไร?', opts:['ช่วยอธิบายเนื้อหาให้ผู้ร่วมประชุมเห็นภาพตรงกัน','ทำให้ประชุมช้าลงเสมอ','ใช้แทนการพูดคุยได้ทั้งหมด','ไม่มีประโยชน์ในการทำงาน'], a:0}
+ ],
+ 4:[
+  {q:'Big Data หมายถึงข้อใด?', opts:['ข้อมูลปริมาณมากที่หลากหลายและเปลี่ยนแปลงรวดเร็ว','ข้อมูลขนาดเล็กที่ไม่เปลี่ยนแปลง','ไฟล์เอกสารกระดาษจำนวนมาก','ข้อมูลที่เก็บในตู้เอกสารเท่านั้น'], a:0},
+  {q:'การวิเคราะห์ข้อมูลช่วยธุรกิจอย่างไร?', opts:['ช่วยตัดสินใจได้แม่นยำขึ้น','ทำให้ข้อมูลหายไป','เพิ่มต้นทุนโดยไม่มีประโยชน์','ไม่มีผลต่อการดำเนินธุรกิจ'], a:0},
+  {q:'แหล่งข้อมูล Big Data มาจากที่ใดได้บ้าง?', opts:['โซเชียลมีเดีย เซนเซอร์ และธุรกรรมออนไลน์','เอกสารกระดาษเท่านั้น','การจดบันทึกด้วยมือ','ไม่มีแหล่งข้อมูลที่แน่นอน'], a:0},
+  {q:'คุณลักษณะ 3V ของ Big Data ประกอบด้วยข้อใด?', opts:['Volume, Velocity, Variety','Value, Vision, Voice','Video, Voice, Volume','Variety, Vacation, Value'], a:0},
+  {q:'การนำข้อมูลมาใช้ควรคำนึงถึงสิ่งใด?', opts:['ความเป็นส่วนตัวและความถูกต้องของข้อมูล','การเผยแพร่ข้อมูลทุกอย่างโดยไม่จำกัด','การเก็บข้อมูลไว้คนเดียวโดยไม่ใช้งาน','จำนวนข้อมูลที่มากที่สุดเท่านั้น'], a:0}
+ ],
+ 5:[
+  {q:'Infographic คือข้อใด?', opts:['การนำเสนอข้อมูลด้วยภาพให้เข้าใจง่าย','เอกสารตัวอักษรล้วนไม่มีภาพ','ไฟล์เสียงบรรยาย','วิดีโอความยาวหลายชั่วโมง'], a:0},
+  {q:'วิดีโอสั้นเหมาะกับการสื่อสารแบบใด?', opts:['เนื้อหาที่ต้องการดึงดูดความสนใจในเวลาสั้น','รายงานทางวิชาการฉบับยาว','สัญญาทางกฎหมาย','ข้อมูลที่ไม่ต้องการให้ใครเห็น'], a:0},
+  {q:'องค์ประกอบสำคัญของสื่อดิจิทัลที่ดีคือข้อใด?', opts:['เนื้อหาชัดเจนและออกแบบเข้าใจง่าย','ใช้ตัวอักษรขนาดเล็กที่สุด','ใส่ข้อมูลให้มากที่สุดในหน้าเดียว','ไม่ต้องคำนึงถึงผู้ชม'], a:0},
+  {q:'โปรแกรมใดที่ใช้ออกแบบ Infographic ได้?', opts:['Canva','เครื่องคิดเลข','โปรแกรมบัญชี','เครื่องเล่นเพลง'], a:0},
+  {q:'การเลือกสีในสื่อควรคำนึงถึงสิ่งใด?', opts:['ความสอดคล้องกับเนื้อหาและอ่านง่าย','เลือกสีให้มากที่สุดเท่าที่จะทำได้','ใช้สีเดียวกับพื้นหลังเสมอ','ไม่ต้องพิจารณาความคมชัด'], a:0}
+ ],
+ 6:[
+  {q:'รหัสผ่านที่ปลอดภัยควรมีลักษณะอย่างไร?', opts:['ยาว ซับซ้อน และไม่ซ้ำกับบัญชีอื่น','สั้นและจำง่ายที่สุด','เป็นวันเกิดของตนเอง','ใช้รหัสเดียวกันทุกบัญชี'], a:0},
+  {q:'2FA คืออะไร?', opts:['การยืนยันตัวตนสองขั้นตอน','การปิดบัญชีถาวร','การลบรหัสผ่านทิ้ง','การแชร์รหัสผ่านให้เพื่อน'], a:0},
+  {q:'Phishing คือข้อใด?', opts:['การหลอกลวงเพื่อขโมยข้อมูลส่วนตัว','โปรแกรมป้องกันไวรัส','ระบบสำรองข้อมูลอัตโนมัติ','บริการจัดเก็บไฟล์บนคลาวด์'], a:0},
+  {q:'ควรทำอย่างไรเมื่อได้รับลิงก์ที่น่าสงสัย?', opts:['ตรวจสอบแหล่งที่มาก่อนคลิก','คลิกดูทันทีเพื่อความรวดเร็ว','ส่งต่อให้เพื่อนคลิกแทน','กรอกข้อมูลส่วนตัวลงไปก่อน'], a:0},
+  {q:'การปกป้องข้อมูลส่วนบุคคลบนโซเชียลมีเดียควรทำอย่างไร?', opts:['จำกัดการเปิดเผยข้อมูลส่วนตัว','เปิดเผยข้อมูลทั้งหมดต่อสาธารณะ','ใช้รหัสผ่านเดียวกับทุกเว็บไซต์','ปิดการอัปเดตความปลอดภัย'], a:0}
+ ],
+ 7:[
+  {q:'พ.ร.บ.คอมพิวเตอร์คุ้มครองเรื่องใด?', opts:['การกระทำผิดเกี่ยวกับระบบคอมพิวเตอร์และข้อมูล','การซื้อขายสินค้าออนไลน์เท่านั้น','การใช้ไฟฟ้าในบ้าน','การเดินทางระหว่างประเทศ'], a:0},
+  {q:'PDPA ย่อมาจากข้อใด?', opts:['Personal Data Protection Act','Public Data Privacy Agreement','Private Digital Payment Access','Personal Device Protection Application'], a:0},
+  {q:'ข้อมูลส่วนบุคคลที่มีความละเอียดอ่อนได้แก่ข้อใด?', opts:['ข้อมูลสุขภาพและศาสนา','ชื่อและนามสกุลทั่วไป','เบอร์โทรศัพท์บริษัท','ที่อยู่สำนักงาน'], a:0},
+  {q:'การเผยแพร่ข้อมูลเท็จที่ทำให้ผู้อื่นเสียหาย เข้าข่ายความผิดตามกฎหมายใด?', opts:['พ.ร.บ.คอมพิวเตอร์','กฎหมายจราจร','กฎหมายภาษีที่ดิน','กฎหมายแรงงาน'], a:0},
+  {q:'เจ้าของข้อมูลมีสิทธิใดตาม PDPA?', opts:['ขอให้ลบหรือแก้ไขข้อมูลส่วนบุคคลของตนได้','ห้ามใช้อินเทอร์เน็ตตลอดไป','ต้องเปิดเผยข้อมูลทุกอย่างต่อสาธารณะ','ไม่มีสิทธิใด ๆ เหนือข้อมูลของตนเอง'], a:0}
+ ]
+};
+
+/* ============ STATE (in-memory only) ============ */
+const state = {
+  view:'home',
+  unitId:null,
+  lessonIdx:0,
+  completedLessons:new Set(),   // e.g. "2.1"
+  quizScores:{},                // unitId -> {score, total}
+};
+const TOTAL_LESSONS = UNITS.reduce((s,u)=>s+u.lessons.length,0);
+
+/* ============ HELPERS ============ */
+function unitById(id){return UNITS.find(u=>u.id===Number(id));}
+function unitColor(id){return `var(${COLORS[id]})`;}
+function completedInUnit(u){return u.lessons.filter(l=>state.completedLessons.has(l.id)).length;}
+function overallDone(){return state.completedLessons.size;}
+function esc(s){return s;}
+
+function nav(view, params={}){
+  state.view = view;
+  Object.assign(state, params);
+  document.querySelectorAll('.main-nav button').forEach(b=>b.classList.toggle('active', b.dataset.view===view));
+  document.getElementById('mainNav').classList.remove('open');
+  render();
+  window.scrollTo({top:0, behavior:'instant' in window ? 'instant':'auto'});
+}
+function toggleMobileNav(){document.getElementById('mainNav').classList.toggle('open');}
+
+/* ============ RENDER ROOT ============ */
+function render(){
+  const app = document.getElementById('app');
+  if(state.view==='home') app.innerHTML = viewHome();
+  else if(state.view==='lessons') app.innerHTML = viewLessons();
+  else if(state.view==='unit') app.innerHTML = viewUnit(state.unitId);
+  else if(state.view==='lesson') app.innerHTML = viewLesson(state.unitId, state.lessonIdx);
+  else if(state.view==='quizzes') app.innerHTML = viewQuizzesHub();
+  else if(state.view==='quiz') app.innerHTML = viewQuiz(state.unitId);
+  else if(state.view==='media') app.innerHTML = viewMedia();
+  else if(state.view==='about') app.innerHTML = viewAbout();
+  else if(state.view==='cert') app.innerHTML = viewCert();
+  afterRender();
+}
+
+/* ============ HOME ============ */
+function viewHome(){
+  const done = overallDone();
+  const pct = Math.round(done/TOTAL_LESSONS*100);
+  return `
+  <section class="hero">
+    <div class="hero-glow"></div>
+    <div class="wrap">
+      <div class="hero-inner">
+        <span class="hero-eyebrow">DIGITAL CAREER · COURSE</span>
+        <h1>เรียนรู้เทคโนโลยีดิจิทัล<br><span>เพื่อการทำงานในยุคดิจิทัล</span></h1>
+        <p>เรียนรู้ตั้งแต่พื้นฐานเทคโนโลยี Cloud Computing, Big Data, การสร้างสื่อดิจิทัล ไปจนถึง Cybersecurity และกฎหมายดิจิทัล ใน 7 หน่วยการเรียนรู้ที่ออกแบบมาเพื่อการประยุกต์ใช้จริงในสายอาชีพ</p>
+        <button class="btn btn-primary" onclick="nav('lessons')">เริ่มเรียนรู้ →</button>
+      </div>
+
+      <div class="circuit-wrap">
+        <div class="circuit-head">
+          <span class="t">🧭 เส้นทางการเรียนรู้ทั้ง 7 หน่วย</span>
+          <span class="stat">${done} / ${TOTAL_LESSONS} บทเรียนสำเร็จ · ${pct}%</span>
+        </div>
+        ${circuitSvg()}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:36px;">
+    <div class="wrap">
+      <div class="progress-summary">
+        ${ringSvg(pct)}
+        <div class="txt">
+          <div class="h">ความคืบหน้าการเรียนของคุณ</div>
+          <div class="s">เรียนไปแล้ว ${done} / ${TOTAL_LESSONS} บทเรียน — ${pct===100? 'เรียนครบทุกหน่วยแล้ว 🎉' : 'ทำต่อให้ครบเพื่อรับใบประกาศนียบัตร'}</div>
+        </div>
+        <button class="btn btn-ghost btn-sm" onclick="nav('cert')">🏆 ใบประกาศนียบัตร</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:10px;">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Course overview</div>
+        <h2 class="section-title">รายวิชานี้มีอะไรบ้าง</h2>
+        <p class="section-desc">7 หน่วยการเรียนรู้ ครอบคลุมตั้งแต่พื้นฐานดิจิทัลไปจนถึงกฎหมายที่เกี่ยวข้อง</p>
+      </div>
+      <div class="grid-7">${UNITS.map(unitCard).join('')}</div>
+    </div>
+  </section>`;
+}
+
+function circuitSvg(){
+  const n = UNITS.length;
+  const W = 1000, H = 190, padX = 70;
+  const step = (W-padX*2)/(n-1);
+  const y = (i)=> 95 + Math.sin(i*1.05)*38;
+  let path = `M ${padX} ${y(0)} `;
+  for(let i=1;i<n;i++){
+    const x0=padX+step*(i-1), x1=padX+step*i;
+    const xm=(x0+x1)/2;
+    path += `C ${xm} ${y(i-1)}, ${xm} ${y(i)}, ${x1} ${y(i)} `;
+  }
+  let nodes='';
+  UNITS.forEach((u,i)=>{
+    const x = padX+step*i, cy=y(i);
+    const done = completedInUnit(u)===u.lessons.length;
+    const partial = completedInUnit(u)>0 && !done;
+    const col = `var(${COLORS[u.id]})`;
+    nodes += `
+      <g class="circuit-node" tabindex="0" role="button" aria-label="${u.name}" onclick="nav('unit',{unitId:${u.id}})" onkeypress="if(event.key==='Enter')nav('unit',{unitId:${u.id}})">
+        <circle class="ring" cx="${x}" cy="${cy}" r="20" stroke="${col}" opacity="${done?1:0.55}"/>
+        <circle cx="${x}" cy="${cy}" r="${done?20:(partial?13:6)}" fill="${col}" opacity="${done?0.95:(partial?0.55:0.35)}"/>
+        <text x="${x}" y="${cy+4}" text-anchor="middle" style="font-size:15px;">${done?'✓':u.icon}</text>
+        <text class="num" x="${x}" y="${cy-30}" text-anchor="middle">หน่วย ${u.id}</text>
+        <text x="${x}" y="${cy+42}" text-anchor="middle">${u.name.length>14? u.name.slice(0,13)+'…': u.name}</text>
+      </g>`;
+  });
+  return `<svg id="circuit-svg" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
+    <path d="${path}" fill="none" stroke="#2b4d8c" stroke-width="2" stroke-dasharray="1 8" stroke-linecap="round"/>
+    ${nodes}
+  </svg>`;
+}
+
+function ringSvg(pct){
+  const r=34, c=2*Math.PI*r, off = c - (pct/100)*c;
+  return `<div class="ring-progress">
+    <svg width="82" height="82" viewBox="0 0 82 82">
+      <circle cx="41" cy="41" r="${r}" fill="none" stroke="#eef1f8" stroke-width="8"/>
+      <circle cx="41" cy="41" r="${r}" fill="none" stroke="var(--blue-600)" stroke-width="8" stroke-linecap="round"
+        stroke-dasharray="${c}" stroke-dashoffset="${off}"/>
+    </svg>
+    <div class="pct">${pct}%</div>
+  </div>`;
+}
+
+function unitCard(u){
+  const done = completedInUnit(u);
+  const pct = Math.round(done/u.lessons.length*100);
+  return `
+  <div class="unit-card" style="--c:${unitColor(u.id)}" onclick="nav('unit',{unitId:${u.id}})" role="button" tabindex="0" onkeypress="if(event.key==='Enter')nav('unit',{unitId:${u.id}})">
+    <div class="bar"></div>
+    <div class="ic">${u.icon}</div>
+    <div class="kicker">หน่วยที่ ${u.id}</div>
+    <h3>${u.name}</h3>
+    <p>${u.desc}</p>
+    <div class="meta"><span>${u.lessons.length} บทเรียน</span><span class="mono">${done}/${u.lessons.length}</span></div>
+    <div class="progress-mini"><i style="width:${pct}%"></i></div>
+  </div>`;
+}
+
+/* ============ LESSONS OVERVIEW ============ */
+function viewLessons(){
+  return `
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Lessons</div>
+        <h2 class="section-title">บทเรียนทั้งหมด</h2>
+        <p class="section-desc">เรียนรู้เทคโนโลยีดิจิทัล ตั้งแต่พื้นฐานจนถึงการใช้งานในอาชีพ</p>
+      </div>
+      <div class="toolbar">
+        <div class="search-box">🔍 <input id="lessonSearch" placeholder="ค้นหาบทเรียน..." oninput="filterUnits()"></div>
+        <div class="chips" id="chipRow">
+          ${['ทั้งหมด','พื้นฐาน','Cloud','Data','Media','Security','Law'].map((c,i)=>`<button class="chip ${i===0?'active':''}" data-chip="${c}" onclick="setChip(this)">${c}</button>`).join('')}
+        </div>
+      </div>
+      <div class="grid-7" id="unitGrid">${UNITS.map(unitCard).join('')}</div>
+      <p class="empty-note hidden" id="emptyNote">ไม่พบบทเรียนที่ตรงกับคำค้นหา</p>
+    </div>
+  </section>`;
+}
+function setChip(el){
+  document.querySelectorAll('#chipRow .chip').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  filterUnits();
+}
+function filterUnits(){
+  const q = (document.getElementById('lessonSearch')?.value||'').trim().toLowerCase();
+  const chip = document.querySelector('#chipRow .chip.active')?.dataset.chip || 'ทั้งหมด';
+  let any=false;
+  document.querySelectorAll('#unitGrid .unit-card').forEach((card,i)=>{
+    const u = UNITS[i];
+    const matchesText = !q || u.name.toLowerCase().includes(q) || u.desc.toLowerCase().includes(q);
+    const matchesChip = chip==='ทั้งหมด' || u.tag===chip;
+    const show = matchesText && matchesChip;
+    card.style.display = show? '' : 'none';
+    if(show) any=true;
+  });
+  document.getElementById('emptyNote').classList.toggle('hidden', any);
+}
+
+/* ============ UNIT DETAIL ============ */
+function viewUnit(unitId){
+  const u = unitById(unitId);
+  if(!u) return `<div class="wrap section">ไม่พบหน่วยการเรียนรู้</div>`;
+  const done = completedInUnit(u);
+  return `
+  <section class="section">
+    <div class="wrap" style="max-width:760px;">
+      <button class="btn btn-ghost btn-sm" style="margin-bottom:18px;" onclick="nav('lessons')">← กลับไปหน้าบทเรียนทั้งหมด</button>
+      <div class="unit-hero" style="--c:${unitColor(u.id)}">
+        <div class="kicker">หน่วยที่ ${u.id}</div>
+        <h1>${u.icon} ${u.name}</h1>
+        <p>${u.desc}</p>
+      </div>
+
+      <h3 style="font-size:15.5px;margin-bottom:14px;">บทเรียนในหน่วยนี้ <span class="mono" style="color:var(--muted);font-weight:400;font-size:13px;">(${done}/${u.lessons.length} สำเร็จแล้ว)</span></h3>
+      ${u.lessons.map((l,i)=>{
+        const doneL = state.completedLessons.has(l.id);
+        return `
+        <div class="lesson-row" style="--c:${unitColor(u.id)}">
+          <div class="status ${doneL?'done':'todo'}">${doneL?'✓':''}</div>
+          <div class="lname">บทที่ ${l.id}<br><span style="font-weight:400;color:var(--muted);font-size:13px;">${l.title}</span></div>
+          <div class="ldur">${l.dur} นาที</div>
+          <button class="btn btn-primary btn-sm" onclick="nav('lesson',{unitId:${u.id}, lessonIdx:${i}})">เริ่มเรียน</button>
+        </div>`;
+      }).join('')}
+
+      <div class="quiz-cta">
+        <div>
+          <div class="l">📝 แบบทดสอบท้ายหน่วย</div>
+          <div class="s">${state.quizScores[u.id] ? `คะแนนล่าสุด: ${state.quizScores[u.id].score}/${state.quizScores[u.id].total}` : 'ยังไม่ได้ทำแบบทดสอบ'}</div>
+        </div>
+        <button class="btn btn-primary" onclick="nav('quiz',{unitId:${u.id}})">ทำแบบทดสอบ →</button>
+      </div>
+    </div>
+  </section>`;
+}
+
+/* ============ LESSON PAGE ============ */
+function viewLesson(unitId, lessonIdx){
+  const u = unitById(unitId);
+  if(!u) return `<div class="wrap section">ไม่พบบทเรียน</div>`;
+  const l = u.lessons[lessonIdx];
+  state.completedLessons.add(l.id);
+  const isLast = lessonIdx === u.lessons.length-1;
+  const showActivity = isLast && u.activity;
+
+  const sideLinks = u.lessons.map((ll,i)=>`
+    <div class="side-link ${state.completedLessons.has(ll.id)?'done':''} ${i===lessonIdx?'active':''}" role="button" tabindex="0"
+      onclick="nav('lesson',{unitId:${u.id}, lessonIdx:${i}})">
+      <span class="dot2"></span> ${ll.id} ${ll.title}
+    </div>`).join('') +
+    `<div class="side-link" role="button" tabindex="0" onclick="nav('quiz',{unitId:${u.id}})"><span class="dot2"></span> 📝 แบบทดสอบ</div>`;
+
+  const lawBlock = l.law ? `
+    <div class="law-callout">
+      <div class="ic">⚠️</div>
+      <p>เนื้อหากฎหมายในบทนี้สรุปเพื่อการศึกษาเบื้องต้นเท่านั้น โปรดตรวจสอบกับตัวบทกฎหมายฉบับปัจจุบันและแหล่งอ้างอิงที่เป็นทางการก่อนนำไปใช้อ้างอิงจริง</p>
+    </div>` : '';
+
+  const tagsBlock = l.tags ? `<div class="taglist">${l.tags.map(t=>`<span class="tag-pill">🔹 ${t}</span>`).join('')}</div>` : '';
+
+  const activityBlock = showActivity ? `
+    <div class="activity-box" id="activityBox">
+      <div class="h">🧩 กิจกรรมระหว่างเรียน</div>
+      <div class="q">${u.activity.q}</div>
+      <div class="opt-list" id="optList">
+        ${u.activity.opts.map((o,i)=>`<button class="opt" data-i="${i}" onclick="checkActivity(${i})"><span class="k">${String.fromCharCode(65+i)}</span> ${o}</button>`).join('')}
+      </div>
+      <div class="feedback" id="actFeedback"></div>
+    </div>` : '';
+
+  const prevBtn = lessonIdx>0
+    ? `<button class="btn btn-ghost" onclick="nav('lesson',{unitId:${u.id}, lessonIdx:${lessonIdx-1}})">← บทก่อนหน้า</button>`
+    : `<button class="btn btn-ghost" onclick="nav('unit',{unitId:${u.id}})">← กลับหน้าหน่วย</button>`;
+  const nextBtn = !isLast
+    ? `<button class="btn btn-primary" onclick="nav('lesson',{unitId:${u.id}, lessonIdx:${lessonIdx+1}})">บทถัดไป →</button>`
+    : `<button class="btn btn-primary" onclick="nav('quiz',{unitId:${u.id}})">ไปทำแบบทดสอบ →</button>`;
+
+  return `
+  <section class="section">
+    <div class="wrap">
+      <div class="lesson-layout">
+        <aside class="lesson-side" style="--c:${unitColor(u.id)}">
+          <div class="u">หน่วยที่ ${u.id}</div>
+          <h4>${u.name}</h4>
+          ${sideLinks}
+        </aside>
+        <div class="lesson-content" style="--c:${unitColor(u.id)}">
+          <div class="lc-kicker">บทที่ ${l.id}</div>
+          <h1>${l.title}</h1>
+          ${lawBlock}
+          <div class="illo">${l.illo}</div>
+          ${l.body.map(p=>`<p>${p}</p>`).join('')}
+          ${tagsBlock}
+          ${activityBlock}
+          <div class="lesson-nav">${prevBtn}${nextBtn}</div>
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+function checkActivity(i){
+  const u = unitById(state.unitId);
+  const correct = u.activity.correct;
+  document.querySelectorAll('#optList .opt').forEach((el,idx)=>{
+    el.classList.remove('correct','wrong');
+    if(idx===correct) el.classList.add('correct');
+    else if(idx===i) el.classList.add('wrong');
+  });
+  const fb = document.getElementById('actFeedback');
+  fb.className = 'feedback show ' + (i===correct?'ok':'bad');
+  fb.innerHTML = (i===correct? '✅ ถูกต้อง — ':'❌ ยังไม่ถูก — ') + u.activity.fb;
+}
+
+/* ============ QUIZ HUB ============ */
+function viewQuizzesHub(){
+  return `
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Assessment</div>
+        <h2 class="section-title">แบบทดสอบ</h2>
+        <p class="section-desc">เลือกหน่วยที่ต้องการทำแบบทดสอบท้ายหน่วย</p>
+      </div>
+      <div class="grid-7">
+        ${UNITS.map(u=>{
+          const s = state.quizScores[u.id];
+          return `
+          <div class="unit-card" style="--c:${unitColor(u.id)}" onclick="nav('quiz',{unitId:${u.id}})" role="button" tabindex="0">
+            <div class="bar"></div>
+            <div class="ic">${u.icon}</div>
+            <div class="kicker">หน่วยที่ ${u.id}</div>
+            <h3>${u.name}</h3>
+            <p>${QUIZZES[u.id].length} ข้อ · ผ่านเกณฑ์ที่ 60%</p>
+            <div class="meta"><span>${s? (s.score/s.total*100>=60?'ผ่านแล้ว ✓':'ลองใหม่ได้') : 'ยังไม่ทำ'}</span><span class="mono">${s? s.score+'/'+s.total : '—'}</span></div>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>
+  </section>`;
+}
+
+/* ============ QUIZ FLOW ============ */
+let quizRuntime = null;
+function viewQuiz(unitId){
+  const u = unitById(unitId);
+  const qs = QUIZZES[unitId];
+  if(!quizRuntime || quizRuntime.unitId!==Number(unitId)){
+    quizRuntime = {unitId:Number(unitId), i:0, answers:new Array(qs.length).fill(null), locked:false, finished:false};
+  }
+  if(quizRuntime.finished) return quizResult(u, qs);
+  const i = quizRuntime.i;
+  const q = qs[i];
+  const answered = quizRuntime.answers[i];
+  return `
+  <section class="section">
+    <div class="wrap quiz-shell">
+      <button class="btn btn-ghost btn-sm" style="margin-bottom:18px;" onclick="quizRuntime=null; nav('unit',{unitId:${u.id}})">← กลับหน้าหน่วย</button>
+      <div class="quiz-head"><span>${u.icon} หน่วยที่ ${u.id} — ${u.name}</span><span>ข้อที่ ${i+1} / ${qs.length}</span></div>
+      <div class="quiz-progress-bar"><i style="width:${(i)/qs.length*100}%"></i></div>
+      <div class="quiz-card">
+        <div class="q">${q.q}</div>
+        <div class="opt-list" id="quizOpts">
+          ${q.opts.map((o,idx)=>{
+            let cls='opt';
+            if(answered!==null){
+              if(idx===q.a) cls+=' correct';
+              else if(idx===answered) cls+=' wrong';
+            }
+            return `<button class="${cls}" onclick="answerQuiz(${idx})" ${answered!==null?'disabled':''}><span class="k">${String.fromCharCode(65+idx)}</span> ${o}</button>`;
+          }).join('')}
+        </div>
+        <div class="quiz-footer">
+          ${answered===null
+            ? `<button class="btn btn-ghost" disabled>ยืนยันคำตอบ</button>`
+            : `<button class="btn btn-primary" onclick="nextQuiz()">${i+1===qs.length?'ดูผลคะแนน':'ข้อถัดไป'} →</button>`}
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+function answerQuiz(idx){
+  if(quizRuntime.answers[quizRuntime.i]!==null) return;
+  quizRuntime.answers[quizRuntime.i]=idx;
+  render();
+}
+function nextQuiz(){
+  const qs = QUIZZES[quizRuntime.unitId];
+  if(quizRuntime.i+1 < qs.length){quizRuntime.i++; render();}
+  else{
+    const score = quizRuntime.answers.filter((a,idx)=>a===qs[idx].a).length;
+    state.quizScores[quizRuntime.unitId] = {score, total:qs.length};
+    quizRuntime.finished = true;
+    render();
+  }
+}
+function quizResult(u, qs){
+  const s = state.quizScores[u.id];
+  const pct = Math.round(s.score/s.total*100);
+  const pass = pct>=60;
+  return `
+  <section class="section">
+    <div class="wrap quiz-shell">
+      <div class="result-card">
+        <div class="emoji">${pass?'🎉':'📘'}</div>
+        <div style="font-weight:600;">${pass? 'ทำแบบทดสอบเสร็จแล้ว':'ทำแบบทดสอบเสร็จแล้ว ลองใหม่อีกครั้งเพื่อผ่านเกณฑ์'}</div>
+        <div class="score">${s.score} / ${s.total}</div>
+        <div class="pct">${pct}%</div>
+        <span class="${pass?'badge-pass':'badge-fail'}">${pass? '✓ ผ่านการทดสอบ':'✕ ยังไม่ผ่านเกณฑ์ 60%'}</span>
+        <div class="result-actions">
+          <button class="btn btn-ghost" onclick="quizRuntime=null; nav('quiz',{unitId:${u.id}})">ทำอีกครั้ง</button>
+          <button class="btn btn-primary" onclick="quizRuntime=null; nav('unit',{unitId:${u.id}})">กลับไปบทเรียน</button>
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+
+/* ============ MEDIA ============ */
+function viewMedia(){
+  const cats = [
+    {ic:'🎬', name:'วิดีโอ', desc:'เรียนรู้ผ่านวิดีโอสั้นประจำแต่ละหน่วย', items:UNITS.map(u=>({t:`${u.name} — คลิปสรุป`, d:`${Math.round(u.lessons.length*4)} นาที`}))},
+    {ic:'🖼️', name:'Infographic', desc:'สรุปเนื้อหาแบบเข้าใจง่ายในภาพเดียว', items:UNITS.map(u=>({t:`Infographic หน่วยที่ ${u.id}`, d:'1 หน้า'}))},
+    {ic:'📄', name:'เอกสาร', desc:'เอกสารประกอบการเรียนดาวน์โหลดได้', items:UNITS.map(u=>({t:`เอกสารประกอบหน่วยที่ ${u.id}`, d:'PDF'}))},
+    {ic:'🔗', name:'เว็บไซต์ที่เกี่ยวข้อง', desc:'แหล่งเรียนรู้เพิ่มเติมนอกบทเรียน', items:[
+      {t:'ศูนย์ธุรกรรมทางอิเล็กทรอนิกส์แห่งชาติ', d:'อ้างอิง'},
+      {t:'สำนักงานคณะกรรมการคุ้มครองข้อมูลส่วนบุคคล (PDPA)', d:'อ้างอิง'},
+      {t:'แหล่งเรียนรู้ด้านความปลอดภัยไซเบอร์', d:'อ้างอิง'}
+    ]}
+  ];
+  return `
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Resources</div>
+        <h2 class="section-title">สื่อการเรียนรู้</h2>
+        <p class="section-desc">ศูนย์รวมสื่อประกอบการเรียนของทุกหน่วย</p>
+      </div>
+      <div class="media-grid">
+        ${cats.map(c=>`
+          <div class="media-cat">
+            <div class="ic">${c.ic}</div>
+            <h3>${c.name}</h3>
+            <p>${c.desc}</p>
+            ${c.items.slice(0,4).map(it=>`<div class="media-item"><span>${it.t}</span><span class="dur">${it.d}</span></div>`).join('')}
+          </div>`).join('')}
+      </div>
+    </div>
+  </section>`;
+}
+
+/* ============ ABOUT ============ */
+function viewAbout(){
+  const u7 = unitById(7);
+  return `
+  <section class="section">
+    <div class="wrap" style="max-width:760px;">
+      <div class="section-head">
+        <div class="eyebrow">About</div>
+        <h2 class="section-title">เกี่ยวกับรายวิชา</h2>
+      </div>
+      <p style="color:var(--muted);font-size:15px;">Digital Career เป็นรายวิชาที่ออกแบบมาเพื่อเสริมทักษะดิจิทัลที่จำเป็นต่อการทำงานในปัจจุบัน ครอบคลุม 7 หน่วยการเรียนรู้ ตั้งแต่ความรู้พื้นฐานดิจิทัล ไปจนถึง Cloud Computing, การทำงานร่วมกันออนไลน์, Big Data, การสร้างสื่อดิจิทัล, ความมั่นคงปลอดภัยไซเบอร์ และกฎหมายดิจิทัล</p>
+      <p style="color:var(--muted);font-size:15px;">แต่ละหน่วยประกอบด้วยบทเรียน กิจกรรมระหว่างเรียน และแบบทดสอบท้ายหน่วย พร้อมระบบติดตามความคืบหน้าเพื่อให้ผู้เรียนเห็นพัฒนาการของตนเองตลอดรายวิชา</p>
+
+      <h3 style="margin-top:30px;">⚖️ กฎหมายดิจิทัล</h3>
+      <p style="color:var(--muted);font-size:14px;">หน่วยที่ 7 ว่าด้วยกฎหมายและ พ.ร.บ.คอมพิวเตอร์ นำเสนอเป็นพิเศษเนื่องจากเกี่ยวข้องกับข้อกฎหมายโดยตรง</p>
+
+      <div class="accordion">
+        <button class="acc-head" onclick="toggleAcc(this)">พ.ร.บ.คอมพิวเตอร์ <span>+</span></button>
+        <div class="acc-body">
+          <ul>
+            <li>ความหมายและขอบเขตของกฎหมาย</li>
+            <li>การกระทำที่มีความผิด</li>
+            <li>ตัวอย่างสถานการณ์ในชีวิตจริง</li>
+            <li>บทลงโทษตามกฎหมาย</li>
+            <li>สิ่งที่ควรระวังในการใช้งานคอมพิวเตอร์และอินเทอร์เน็ต</li>
+          </ul>
+        </div>
+      </div>
+      <div class="accordion">
+        <button class="acc-head" onclick="toggleAcc(this)">PDPA <span>+</span></button>
+        <div class="acc-body">
+          <ul>
+            <li>PDPA คืออะไร</li>
+            <li>ข้อมูลส่วนบุคคลคืออะไร</li>
+            <li>ข้อมูลส่วนบุคคลที่มีความละเอียดอ่อน</li>
+            <li>การเก็บและการใช้ข้อมูล</li>
+            <li>สิทธิของเจ้าของข้อมูล</li>
+          </ul>
+        </div>
+      </div>
+      <div class="law-callout">
+        <div class="ic">⚠️</div>
+        <p>เนื้อหาส่วนกฎหมายจัดทำขึ้นเพื่อการศึกษาเบื้องต้นเท่านั้น โปรดตรวจสอบแหล่งอ้างอิงและตัวบทกฎหมายฉบับปัจจุบันก่อนนำไปใช้เป็นสื่อการเรียนการสอนจริง</p>
+      </div>
+      <button class="btn btn-primary" onclick="nav('unit',{unitId:7})">ไปที่หน่วยที่ 7 →</button>
+    </div>
+  </section>`;
+}
+function toggleAcc(btn){
+  const body = btn.nextElementSibling;
+  body.classList.toggle('open');
+  btn.querySelector('span').textContent = body.classList.contains('open') ? '−' : '+';
+}
+
+/* ============ CERTIFICATE ============ */
+function viewCert(){
+  const done = overallDone();
+  const allPassed = UNITS.every(u=>{
+    const s = state.quizScores[u.id];
+    return s && (s.score/s.total*100)>=60;
+  });
+  if(done<TOTAL_LESSONS || !allPassed){
+    return `
+    <section class="section">
+      <div class="wrap cert-wrap">
+        <div class="locked">
+          <div class="ic">🔒</div>
+          <h3 style="margin:0 0 8px;">ยังไม่ปลดล็อกใบประกาศนียบัตร</h3>
+          <p>เรียนให้ครบ ${TOTAL_LESSONS} บทเรียน และผ่านแบบทดสอบทั้ง 7 หน่วย (คะแนนขั้นต่ำ 60%) เพื่อรับใบประกาศนียบัตร</p>
+          <p class="mono" style="margin-top:10px;color:var(--blue-600);">ความคืบหน้า: ${done}/${TOTAL_LESSONS} บทเรียน</p>
+          <button class="btn btn-primary" style="margin-top:16px;" onclick="nav('lessons')">ไปเรียนต่อ →</button>
+        </div>
+      </div>
+    </section>`;
+  }
+  return `
+  <section class="section">
+    <div class="wrap cert-wrap">
+      <div class="cert-box">
+        <div class="ic">🏆</div>
+        <h2>ใบประกาศนียบัตร</h2>
+        <p style="color:var(--muted);margin:0;">ขอมอบให้เพื่อรับรองว่า</p>
+        <div class="name">ผู้เรียน Digital Career</div>
+        <p style="color:var(--muted);font-size:14px;">ได้สำเร็จการเรียนรายวิชา “การประยุกต์ใช้เทคโนโลยีดิจิทัลในอาชีพ” ครบทั้ง 7 หน่วยการเรียนรู้</p>
+      </div>
+    </div>
+  </section>`;
+}
+
+/* ============ AFTER RENDER ============ */
+function afterRender(){
+  document.querySelectorAll('.main-nav button').forEach(b=>b.classList.toggle('active', b.dataset.view===state.view));
+}
+
+/* ============ INIT ============ */
+nav('home');
+</script>
+</body>
+</html>
